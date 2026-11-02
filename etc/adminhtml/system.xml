@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CacheWarmer – System configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cache-warmer
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_cache_warmer" translate="label" sortOrder="360" showInDefault="1">
+            <label>Cache Warmer</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_CacheWarmer::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Master switch. Off: nothing is warmed, not by the schedule, not after a flush, not by the button.</comment>
+                </field>
+                <field id="nightly" translate="label comment" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Warm Every Night</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>At 04:00 the page list is rebuilt and every page is warmed again.</comment>
+                </field>
+                <field id="warm_on_flush" translate="label comment" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Warm After a Full Cache Flush</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When the whole page cache is flushed, every page is queued again. Flushing one product or category does not start anything.</comment>
+                </field>
+                <field id="verify_ssl" translate="label comment" type="select" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Verify SSL Certificate</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Turn off only on a local or test site with a self-signed certificate.</comment>
+                </field>
+            </group>
+            <group id="pace" translate="label comment" sortOrder="20" showInDefault="1">
+                <label>Pace</label>
+                <comment>Keeps the warm-up from slowing the shop down.</comment>
+                <field id="pause_ms" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Pause Between Pages (ms)</label>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+                <field id="budget_seconds" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Time Per Run (seconds)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A run is started every five minutes by cron and stops after this long; the rest waits for the next run.</comment>
+                </field>
+                <field id="max_load" translate="label comment" type="text" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Stop When Server Load Is Above</label>
+                    <validate>required-entry validate-number</validate>
+                    <comment>One-minute load average. 0 never stops.</comment>
+                </field>
+                <field id="timeout_seconds" translate="label" type="text" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Wait For a Page (seconds)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

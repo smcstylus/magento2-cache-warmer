@@ -1,0 +1,71 @@
+<?php
+/**
+ * SMCstylus_CacheWarmer – Status page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ */
+/** @var \SMCstylus\CacheWarmer\Block\Adminhtml\Status $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$t = $block->getTotals();
+?>
+<div class="admin__data-grid-wrap">
+    <?php if (!$block->isEnabled()): ?>
+        <div class="message message-warning"><div><?= $escaper->escapeHtml(__('Cache Warmer is switched off in the configuration.')) ?></div></div>
+    <?php endif; ?>
+    <p>
+        <?= $escaper->escapeHtml(__('%1 pages in the list: %2 warmed, %3 waiting, %4 failed. Average answer %5 ms.', $t['total'], $t['warmed'], $t['pending'], $t['failed'], $t['avg_ms'])) ?>
+        <?php if ($t['last']): ?>
+            <?= $escaper->escapeHtml(__('Last page warmed at %1 (UTC).', $t['last'])) ?>
+        <?php endif; ?>
+    </p>
+    <form action="<?= $escaper->escapeUrl($block->getWarmAllUrl()) ?>" method="post" style="margin:15px 0 30px">
+        <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+        <button type="submit" class="action-default primary"<?= $block->isEnabled() ? '' : ' disabled' ?>>
+            <span><?= $escaper->escapeHtml(__('Warm all cache')) ?></span>
+        </button>
+    </form>
+    <?php if ($block->getRuns()): ?>
+        <h3><?= $escaper->escapeHtml(__('Last runs')) ?></h3>
+        <table class="data-grid">
+            <thead><tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Time (UTC)')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Started by')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Pages')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Failed')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Stopped by')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Seconds')) ?></th>
+            </tr></thead>
+            <tbody>
+            <?php foreach ($block->getRuns() as $run): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($run['created_at']) ?></td>
+                    <td><?= $escaper->escapeHtml($run['trigger_by']) ?></td>
+                    <td><?= (int) $run['pages'] ?></td>
+                    <td><?= (int) $run['failed'] ?></td>
+                    <td><?= $escaper->escapeHtml($run['stopped_by']) ?></td>
+                    <td><?= $escaper->escapeHtml($run['seconds']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+    <?php if ($block->getFailed()): ?>
+        <h3 style="margin-top:30px"><?= $escaper->escapeHtml(__('Pages that failed')) ?></h3>
+        <table class="data-grid">
+            <thead><tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Page')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Answer')) ?></th>
+            </tr></thead>
+            <tbody>
+            <?php foreach ($block->getFailed() as $row): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($row['url']) ?></td>
+                    <td><?= $escaper->escapeHtml($row['http_code'] ?: __('no answer')) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</div>

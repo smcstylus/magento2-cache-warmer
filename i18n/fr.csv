@@ -1,0 +1,71 @@
+Cache Warmer,Préchauffage du cache
+Cache Warmer is switched off.,Le préchauffage du cache est désactivé.
+"%1 pages are queued. The next cron run (within five minutes) starts warming them, the most visited first.","%1 pages sont en file d'attente. La prochaine exécution du cron (dans les cinq minutes) commence à les préchauffer, les plus visitées d'abord."
+The page list could not be built: %1,La liste des pages n'a pas pu être construite : %1
+SMCstylus Cache Warmer - Help,SMCstylus Préchauffage du cache - Aide
+SMCstylus Cache Warmer - About,SMCstylus Préchauffage du cache - À propos
+Cache Warmer is switched off in the configuration.,Le préchauffage du cache est désactivé dans la configuration.
+"%1 pages in the list: %2 warmed, %3 waiting, %4 failed. Average answer %5 ms.","%1 pages dans la liste : %2 préchauffées, %3 en attente, %4 en échec. Réponse moyenne %5 ms."
+Last page warmed at %1 (UTC).,Dernière page préchauffée à %1 (UTC).
+Warm all cache,Préchauffer tout le cache
+Last runs,Dernières exécutions
+Time (UTC),Heure (UTC)
+Started by,Lancé par
+Pages,Pages
+Failed,En échec
+Stopped by,Arrêté par
+Seconds,Secondes
+Pages that failed,Pages en échec
+Page,Page
+Answer,Réponse
+no answer,pas de réponse
+SMCstylus Modules,Modules SMCstylus
+View Cache Warmer Status,Voir l'état du préchauffage du cache
+Warm All Cache,Préchauffer tout le cache
+Configuration,Configuration
+About Page,Page À propos
+Status,État
+Help,Aide
+About,À propos
+General,Général
+Enabled,Activé
+"Master switch. Off: nothing is warmed, not by the schedule, not after a flush, not by the button.","Interrupteur principal. Désactivé : rien n'est préchauffé, ni par la planification, ni après un vidage, ni par le bouton."
+Warm Every Night,Préchauffer chaque nuit
+At 04:00 the page list is rebuilt and every page is warmed again.,À 04:00 la liste des pages est reconstruite et chaque page est de nouveau préchauffée.
+Warm After a Full Cache Flush,Préchauffer après un vidage complet du cache
+"When the whole page cache is flushed, every page is queued again. Flushing one product or category does not start anything.","Quand tout le cache des pages est vidé, chaque page est remise en file d'attente. Vider un seul produit ou une catégorie ne lance rien."
+Verify SSL Certificate,Vérifier le certificat SSL
+Turn off only on a local or test site with a self-signed certificate.,À désactiver uniquement sur un site local ou de test avec un certificat auto-signé.
+Pace,Rythme
+Keeps the warm-up from slowing the shop down.,Empêche le préchauffage de ralentir la boutique.
+Pause Between Pages (ms),Pause entre les pages (ms)
+Time Per Run (seconds),Durée par exécution (secondes)
+A run is started every five minutes by cron and stops after this long; the rest waits for the next run.,"Le cron lance une exécution toutes les cinq minutes, qui s'arrête après cette durée ; le reste attend l'exécution suivante."
+Stop When Server Load Is Above,Arrêter quand la charge du serveur dépasse
+One-minute load average. 0 never stops.,Charge moyenne sur une minute. 0 n'arrête jamais.
+Wait For a Page (seconds),Attente pour une page (secondes)
+1. What it does,1. Ce qu'il fait
+"After the page cache is flushed, the first visitor of every page waits while Magento builds it. Cache Warmer asks the shop for its pages by itself, the way a browser does, so the cache in front of Magento (Varnish or the built-in full page cache) is full again before visitors come.","Après le vidage du cache des pages, le premier visiteur de chaque page attend que Magento la construise. Le module demande lui-même les pages de la boutique, comme le fait un navigateur, afin que le cache devant Magento (Varnish ou le cache de pages intégré) soit de nouveau plein avant l'arrivée des visiteurs."
+"It warms every night, after every full cache flush and when you press ""Warm all cache"". It goes slowly on purpose, so the shop stays fast while it works.","Il préchauffe chaque nuit, après chaque vidage complet du cache et quand vous appuyez sur « Préchauffer tout le cache ». Il avance lentement exprès, pour que la boutique reste rapide pendant qu'il travaille."
+2. Settings,2. Réglages
+Stores > Configuration > SMCstylus > Cache Warmer. All switches are on after installation.,"Stores > Configuration > SMCstylus > Cache Warmer. Après l'installation, tous les interrupteurs sont activés."
+Setting,Réglage
+What it does,Ce qu'il fait
+Wait after each page. Default 500.,Attente après chaque page. Par défaut 500.
+A page that takes longer counts as failed.,Une page qui prend plus de temps est comptée en échec.
+"3. Which pages, in which order","3. Quelles pages, dans quel ordre"
+The home page of every active store view.,La page d'accueil de chaque vue de magasin active.
+"Categories, CMS pages and products: their addresses from Magento's URL rewrites, so the list is always the current one.","Catégories, pages CMS et produits : leurs adresses issues des réécritures d'URL de Magento, la liste est donc toujours à jour."
+"With SMCstylus Blog: the blog home, its categories and its published posts.","Avec SMCstylus Blog : l'accueil du blog, ses catégories et ses articles publiés."
+"Order: home pages, categories, CMS and blog pages, then products. Inside each group the pages most viewed in the last 30 days come first, when SMCstylus Dashboard has fetched Google Analytics 4 data.","Ordre : pages d'accueil, catégories, pages CMS et de blog, puis produits. Dans chaque groupe, les pages les plus vues des 30 derniers jours passent d'abord, quand SMCstylus Dashboard a récupéré les données Google Analytics 4."
+Filter combinations and search results are not warmed: there are thousands of them and few are visited.,Les combinaisons de filtres et les résultats de recherche ne sont pas préchauffés : il y en a des milliers et peu sont visités.
+4. Status page,4. Page État
+"SMCstylus Tools > Cache Warmer > Status shows how many pages are warmed, waiting or failed, the last runs and the failed pages.","SMCstylus Tools > Cache Warmer > Status indique combien de pages sont préchauffées, en attente ou en échec, les dernières exécutions et les pages en échec."
+"""Warm all cache"" rebuilds the list and queues every page; the next cron run, within five minutes, starts warming them.","« Préchauffer tout le cache » reconstruit la liste et met chaque page en file d'attente ; la prochaine exécution du cron, dans les cinq minutes, commence à les préchauffer."
+Meaning,Signification
+"The address no longer exists, usually a disabled product or category whose URL rewrite is still there.","L'adresse n'existe plus, en général un produit ou une catégorie désactivé dont la réécriture d'URL est restée."
+"The address redirects, for example a store view that sends visitors elsewhere. Redirects are not followed.","L'adresse redirige, par exemple une vue de magasin qui envoie les visiteurs ailleurs. Les redirections ne sont pas suivies."
+The page took longer than the waiting time or the server could not be reached.,La page a pris plus longtemps que le temps d'attente ou le serveur n'a pas pu être joint.
+"A page counts as already in the cache when the answer says so (Age or X-Varnish headers) or, when those headers are hidden, when it came back in under 300 ms.","Une page est considérée comme déjà en cache quand la réponse l'indique (en-têtes Age ou X-Varnish) ou, quand ces en-têtes sont masqués, quand elle revient en moins de 300 ms."
+5. Command line,5. Ligne de commande
+--collect rebuilds the list and queues every page; --seconds sets the time budget. Only one run works at a time: a second one stops at once.,--collect reconstruit la liste et met chaque page en file d'attente ; --seconds fixe le temps alloué. Une seule exécution travaille à la fois : une deuxième s'arrête aussitôt.

@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CacheWarmer – Database Schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cache-warmer
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_cachewarmer_page" resource="default" engine="innodb" comment="SMCstylus Cache Warmer - Pages">
+        <column xsi:type="int" name="page_id" unsigned="true" nullable="false" identity="true" comment="Page ID"/>
+        <column xsi:type="char" name="url_hash" length="40" nullable="false" comment="sha1 of the URL"/>
+        <column xsi:type="varchar" name="url" length="1024" nullable="false" comment="Full URL"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store view"/>
+        <column xsi:type="varchar" name="source" length="16" nullable="false" default="" comment="home, category, cms, blog or product"/>
+        <column xsi:type="bigint" name="priority" unsigned="true" nullable="false" default="0" comment="Higher is warmed first"/>
+        <column xsi:type="varchar" name="status" length="12" nullable="false" default="pending" comment="pending, warmed or failed"/>
+        <column xsi:type="smallint" name="http_code" unsigned="true" nullable="true" comment="Last response code"/>
+        <column xsi:type="int" name="response_ms" unsigned="true" nullable="true" comment="Last response time"/>
+        <column xsi:type="boolean" name="is_hit" nullable="true" comment="Cache already hot when asked"/>
+        <column xsi:type="smallint" name="attempts" unsigned="true" nullable="false" default="0" comment="Warm attempts since queued"/>
+        <column xsi:type="timestamp" name="queued_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Queued (UTC)"/>
+        <column xsi:type="timestamp" name="warmed_at" nullable="true" comment="Last warmed (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="page_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_CACHEWARMER_PAGE_URL_HASH">
+            <column name="url_hash"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_CACHEWARMER_PAGE_STATUS_PRIORITY" indexType="btree">
+            <column name="status"/>
+            <column name="priority"/>
+        </index>
+    </table>
+    <table name="smcstylus_cachewarmer_run" resource="default" engine="innodb" comment="SMCstylus Cache Warmer - Runs">
+        <column xsi:type="int" name="run_id" unsigned="true" nullable="false" identity="true" comment="Run ID"/>
+        <column xsi:type="varchar" name="trigger_by" length="16" nullable="false" default="" comment="cron, flush, nightly, manual"/>
+        <column xsi:type="int" name="pages" unsigned="true" nullable="false" default="0" comment="Pages warmed"/>
+        <column xsi:type="int" name="failed" unsigned="true" nullable="false" default="0" comment="Pages failed"/>
+        <column xsi:type="varchar" name="stopped_by" length="32" nullable="false" default="" comment="Why the run stopped"/>
+        <column xsi:type="decimal" name="seconds" scale="3" precision="10" nullable="false" default="0" comment="Duration"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="run_id"/>
+        </constraint>
+    </table>
+</schema>

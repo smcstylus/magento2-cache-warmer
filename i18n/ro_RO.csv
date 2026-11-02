@@ -1,0 +1,71 @@
+Cache Warmer,Încălzire cache
+Cache Warmer is switched off.,Încălzirea cache-ului e oprită.
+"%1 pages are queued. The next cron run (within five minutes) starts warming them, the most visited first.","%1 pagini sunt în coadă. Următoarea rulare cron (în cel mult cinci minute) începe să le încălzească, întâi pe cele mai vizitate."
+The page list could not be built: %1,Lista de pagini nu a putut fi construită: %1
+SMCstylus Cache Warmer - Help,SMCstylus Încălzire cache - Ajutor
+SMCstylus Cache Warmer - About,SMCstylus Încălzire cache - Despre
+Cache Warmer is switched off in the configuration.,Încălzirea cache-ului e oprită din configurare.
+"%1 pages in the list: %2 warmed, %3 waiting, %4 failed. Average answer %5 ms.","%1 pagini în listă: %2 încălzite, %3 în așteptare, %4 eșuate. Răspuns mediu %5 ms."
+Last page warmed at %1 (UTC).,Ultima pagină încălzită la %1 (UTC).
+Warm all cache,Încălzește tot cache-ul
+Last runs,Ultimele rulări
+Time (UTC),Ora (UTC)
+Started by,Pornit de
+Pages,Pagini
+Failed,Eșuate
+Stopped by,Oprit de
+Seconds,Secunde
+Pages that failed,Pagini eșuate
+Page,Pagină
+Answer,Răspuns
+no answer,fără răspuns
+SMCstylus Modules,Module SMCstylus
+View Cache Warmer Status,Vezi starea încălzirii cache-ului
+Warm All Cache,Încălzește tot cache-ul
+Configuration,Configurare
+About Page,Pagina Despre
+Status,Stare
+Help,Ajutor
+About,Despre
+General,General
+Enabled,Activat
+"Master switch. Off: nothing is warmed, not by the schedule, not after a flush, not by the button.","Întrerupătorul principal. Oprit: nu se încălzește nimic, nici programat, nici după golire, nici din buton."
+Warm Every Night,Încălzește în fiecare noapte
+At 04:00 the page list is rebuilt and every page is warmed again.,La 04:00 lista de pagini se reface și fiecare pagină se încălzește din nou.
+Warm After a Full Cache Flush,Încălzește după golirea completă a cache-ului
+"When the whole page cache is flushed, every page is queued again. Flushing one product or category does not start anything.","Când se golește tot cache-ul de pagini, fiecare pagină intră din nou în coadă. Golirea unui singur produs sau a unei categorii nu pornește nimic."
+Verify SSL Certificate,Verifică certificatul SSL
+Turn off only on a local or test site with a self-signed certificate.,Oprește doar pe un site local sau de test cu certificat autosemnat.
+Pace,Ritm
+Keeps the warm-up from slowing the shop down.,Împiedică încălzirea să încetinească magazinul.
+Pause Between Pages (ms),Pauză între pagini (ms)
+Time Per Run (seconds),Timp pe rulare (secunde)
+A run is started every five minutes by cron and stops after this long; the rest waits for the next run.,"Cron-ul pornește o rulare la fiecare cinci minute, care se oprește după acest timp; restul așteaptă rularea următoare."
+Stop When Server Load Is Above,Oprește când încărcarea serverului trece de
+One-minute load average. 0 never stops.,Încărcarea medie pe un minut. 0 nu oprește niciodată.
+Wait For a Page (seconds),Așteptare pentru o pagină (secunde)
+1. What it does,1. Ce face
+"After the page cache is flushed, the first visitor of every page waits while Magento builds it. Cache Warmer asks the shop for its pages by itself, the way a browser does, so the cache in front of Magento (Varnish or the built-in full page cache) is full again before visitors come.","După golirea cache-ului de pagini, primul vizitator al fiecărei pagini așteaptă cât Magento o construiește. Modulul cere singur paginile magazinului, cum face un browser, așa că cache-ul din fața Magento (Varnish sau cache-ul de pagini integrat) e din nou plin înainte să vină vizitatorii."
+"It warms every night, after every full cache flush and when you press ""Warm all cache"". It goes slowly on purpose, so the shop stays fast while it works.","Încălzește în fiecare noapte, după fiecare golire completă a cache-ului și când apeși „Încălzește tot cache-ul”. Merge încet intenționat, ca magazinul să rămână rapid cât lucrează."
+2. Settings,2. Setări
+Stores > Configuration > SMCstylus > Cache Warmer. All switches are on after installation.,Stores > Configuration > SMCstylus > Cache Warmer. După instalare toate întrerupătoarele sunt pornite.
+Setting,Setare
+What it does,Ce face
+Wait after each page. Default 500.,Așteptare după fiecare pagină. Implicit 500.
+A page that takes longer counts as failed.,O pagină care durează mai mult e socotită eșuată.
+"3. Which pages, in which order","3. Ce pagini, în ce ordine"
+The home page of every active store view.,Prima pagină a fiecărui store view activ.
+"Categories, CMS pages and products: their addresses from Magento's URL rewrites, so the list is always the current one.","Categorii, pagini CMS și produse: adresele lor din rescrierile de URL ale Magento, deci lista e mereu cea actuală."
+"With SMCstylus Blog: the blog home, its categories and its published posts.","Cu SMCstylus Blog: prima pagină a blogului, categoriile și articolele publicate."
+"Order: home pages, categories, CMS and blog pages, then products. Inside each group the pages most viewed in the last 30 days come first, when SMCstylus Dashboard has fetched Google Analytics 4 data.","Ordinea: prime pagini, categorii, pagini CMS și de blog, apoi produse. În fiecare grup vin întâi paginile cele mai vizualizate în ultimele 30 de zile, când SMCstylus Dashboard a adus date din Google Analytics 4."
+Filter combinations and search results are not warmed: there are thousands of them and few are visited.,Combinațiile de filtre și rezultatele căutării nu se încălzesc: sunt mii și puține sunt vizitate.
+4. Status page,4. Pagina Stare
+"SMCstylus Tools > Cache Warmer > Status shows how many pages are warmed, waiting or failed, the last runs and the failed pages.","SMCstylus Tools > Cache Warmer > Status arată câte pagini sunt încălzite, în așteptare sau eșuate, ultimele rulări și paginile eșuate."
+"""Warm all cache"" rebuilds the list and queues every page; the next cron run, within five minutes, starts warming them.","„Încălzește tot cache-ul” reface lista și pune fiecare pagină în coadă; următoarea rulare cron, în cel mult cinci minute, începe să le încălzească."
+Meaning,Înseamnă
+"The address no longer exists, usually a disabled product or category whose URL rewrite is still there.","Adresa nu mai există, de obicei un produs sau o categorie dezactivată a cărei rescriere de URL a rămas."
+"The address redirects, for example a store view that sends visitors elsewhere. Redirects are not followed.","Adresa redirecționează, de exemplu un store view care trimite vizitatorii în altă parte. Redirecționările nu sunt urmate."
+The page took longer than the waiting time or the server could not be reached.,Pagina a durat mai mult decât timpul de așteptare sau serverul nu a putut fi contactat.
+"A page counts as already in the cache when the answer says so (Age or X-Varnish headers) or, when those headers are hidden, when it came back in under 300 ms.","O pagină e socotită deja în cache când răspunsul o spune (antetele Age sau X-Varnish) sau, când aceste antete sunt ascunse, când a venit în mai puțin de 300 ms."
+5. Command line,5. Linia de comandă
+--collect rebuilds the list and queues every page; --seconds sets the time budget. Only one run works at a time: a second one stops at once.,--collect reface lista și pune fiecare pagină în coadă; --seconds stabilește timpul alocat. Lucrează o singură rulare odată: a doua se oprește imediat.

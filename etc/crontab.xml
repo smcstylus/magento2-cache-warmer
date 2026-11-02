@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CacheWarmer – Cron jobs.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cache-warmer
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="smcstylus_cachewarmer_warm" instance="SMCstylus\CacheWarmer\Cron\Warm" method="execute">
+            <schedule>*/5 * * * *</schedule>
+        </job>
+        <job name="smcstylus_cachewarmer_collect" instance="SMCstylus\CacheWarmer\Cron\Collect" method="execute">
+            <schedule>0 4 * * *</schedule>
+        </job>
+    </group>
+</config>

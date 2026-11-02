@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CacheWarmer – Default Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cache-warmer
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_cache_warmer>
+            <general>
+                <enabled>1</enabled>
+                <nightly>1</nightly>
+                <warm_on_flush>1</warm_on_flush>
+                <verify_ssl>1</verify_ssl>
+            </general>
+            <pace>
+                <pause_ms>500</pause_ms>
+                <budget_seconds>240</budget_seconds>
+                <max_load>4</max_load>
+                <timeout_seconds>30</timeout_seconds>
+            </pace>
+        </smc_cache_warmer>
+    </default>
+</config>

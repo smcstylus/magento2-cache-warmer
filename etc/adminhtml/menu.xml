@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CacheWarmer – Admin menu.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cache-warmer
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_CacheWarmer::section" title="Cache Warmer" module="SMCstylus_CacheWarmer"
+             parent="SMCstylus_MainCore::root" sortOrder="360" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_CacheWarmer::status" title="Status" module="SMCstylus_CacheWarmer"
+             parent="SMCstylus_CacheWarmer::section" action="smccachewarmer/status/index" sortOrder="361"
+             resource="SMCstylus_CacheWarmer::view"/>
+        <add id="SMCstylus_CacheWarmer::config" title="Configuration" module="SMCstylus_CacheWarmer"
+             parent="SMCstylus_CacheWarmer::section" action="adminhtml/system_config/edit/section/smc_cache_warmer"
+             sortOrder="362" resource="SMCstylus_CacheWarmer::config"/>
+        <add id="SMCstylus_CacheWarmer::help" title="Help" module="SMCstylus_CacheWarmer"
+             parent="SMCstylus_CacheWarmer::section" action="smccachewarmer/help/index" sortOrder="363"
+             resource="SMCstylus_CacheWarmer::view"/>
+        <add id="SMCstylus_CacheWarmer::about" title="About" module="SMCstylus_CacheWarmer"
+             parent="SMCstylus_CacheWarmer::section" action="smccachewarmer/about/index" sortOrder="364"
+             resource="SMCstylus_CacheWarmer::about"/>
+    </menu>
+</config>

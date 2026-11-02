@@ -1,0 +1,40 @@
+{
+    "smcstylus_cachewarmer_page": {
+        "column": {
+            "page_id": true,
+            "url_hash": true,
+            "url": true,
+            "store_id": true,
+            "source": true,
+            "priority": true,
+            "status": true,
+            "http_code": true,
+            "response_ms": true,
+            "is_hit": true,
+            "attempts": true,
+            "queued_at": true,
+            "warmed_at": true
+        },
+        "index": {
+            "SMCSTYLUS_CACHEWARMER_PAGE_STATUS_PRIORITY": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_CACHEWARMER_PAGE_URL_HASH": true
+        }
+    },
+    "smcstylus_cachewarmer_run": {
+        "column": {
+            "run_id": true,
+            "trigger_by": true,
+            "pages": true,
+            "failed": true,
+            "stopped_by": true,
+            "seconds": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}
