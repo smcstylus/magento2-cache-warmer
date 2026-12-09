@@ -2,8 +2,8 @@
 /**
  * SMCstylus_CacheWarmer – Page warmer.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-cache-warmer
  */
@@ -95,7 +95,7 @@ class Warmer
             CURLOPT_TIMEOUT => $this->config->timeoutSeconds(),
             CURLOPT_SSL_VERIFYPEER => $this->config->verifySsl(),
             CURLOPT_SSL_VERIFYHOST => $this->config->verifySsl() ? 2 : 0,
-            CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; SMCstylusCacheWarmer/1.0; +https://smcstylus.com)',
+            CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; SMCstylusCacheWarmer/1.0; +https://www.smcstylus.com)',
             CURLOPT_HTTPHEADER => ['Accept: text/html,application/xhtml+xml', 'Accept-Encoding: gzip, deflate, br'],
         ]);
         $response = curl_exec($ch);
