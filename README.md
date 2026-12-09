@@ -134,6 +134,7 @@ settings under `smc_cache_warmer/*`.
 - Repository: <https://github.com/smcstylus/magento2-cache-warmer>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-cache-warmer/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-cache-warmer>
 
 ## License
 
